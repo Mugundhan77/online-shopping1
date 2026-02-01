@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gen-Z Tech Store | Static E-Commerce</title>
+    
+    <style>
+        /* --- CSS STYLES --- */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+        }
+
+        /* Internal Navigation */
+        nav {
+            background: #34495e;
+            padding: 10px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a {
+            color: #ecf0f1;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        /* Flexbox Layout */
+        main {
+            display: flex;
+            flex-wrap: wrap; /* Makes it responsive */
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        #product-display {
+            flex: 3;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Exercise 1: Aside Styling */
+        aside {
+            flex: 1;
+            min-width: 250px;
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ffeeba;
+            height: fit-content;
+        }
+
+        /* Exercise 1: Figure Styling */
+        figure {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin: 0;
+            text-align: center;
+            background: #fafafa;
+        }
+
+        figcaption {
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        /* Exercise 2: Table Styling */
+        #spec-table {
+            width: 100%;
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        thead {
+            background-color: #3498db;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        tbody tr:hover {
+            background-color: #f1f1f1;
+            cursor: pointer;
+        }
+
+        tfoot {
+            background-color: #eee;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Gen-Z Tech Store</h1>
+    </header>
+
+    <nav>
+        <a href="#product-display">Product Details</a>
+        <a href="#offers">Special Offers</a>
+        <a href="#spec-table">Pricing Table</a>
+    </nav>
+
+    <main>
+        <section id="product-display">
+            <h2>Gen-Z Pro Max Smartphone</h2>
+            
+            <figure>
+                <img src="https://via.placeholder.com/400x250" alt="Smartphone on a desk">
+                <figcaption>Figure 1: The flagship model in Midnight Black.</figcaption>
+            </figure>
+
+            <p>The ultimate smartphone for creators. Featuring a titanium frame, 120Hz display, and the fastest chip in a mobile device.</p>
+        </section>
+
+        <aside id="offers">
+            <h3>🔥 Today's Offers</h3>
+            <ul>
+                <li><strong>Trade-in:</strong> Get up to $400 for your old device.</li>
+                <li><strong>Bundle:</strong> Add earbuds for only $49.</li>
+                <li><strong>Free Shipping:</strong> On all orders this weekend!</li>
+            </ul>
+            <p>Check out our <a href="#">membership plan</a> for more!</p>
+        </aside>
+
+        <div id="spec-table">
+            <h3>Model Comparison & Pricing</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Version</th>
+                        <th>Storage</th>
+                        <th>Battery Life</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Gen-Z Lite</td>
+                        <td>64GB</td>
+                        <td>18 Hours</td>
+                        <td>$499</td>
+                    </tr>
+                    <tr>
+                        <td>Gen-Z Pro</td>
+                        <td>128GB</td>
+                        <td>22 Hours</td>
+                        <td>$699</td>
+                    </tr>
+                    <tr>
+                        <td>Gen-Z Ultra</td>
+                        <td>256GB</td>
+                        <td>26 Hours</td>
+                        <td>$899</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3">Student Discount Available</td>
+                        <td>-15% Off</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Gen-Z Tech Store. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth Scroll for Navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = document.querySelector(this.getAttribute('href'));
+                section.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Table Interaction
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach(row => {
+            row.addEventListener('click', () => {
+                const model = row.cells[0].innerText;
+                const price = row.cells[3].innerText;
+                alert(`Excellent choice! The ${model} (${price}) has been added to your wishlist.`);
+            });
+        });
+    </script>
+
+</body>
+</html>
